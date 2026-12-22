@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080914">
+<meta name="description" content="NOVA TV: televisión en vivo, películas y series gratuitas de fuentes autorizadas.">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="styles.css">
+<title>NOVA TV — Streaming gratuito</title>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" aria-label="NOVA TV inicio"><span class="brand-mark">N</span><span>NOVA <b>TV</b></span></a>
+  <div class="top-actions"><button id="installBtn" class="ghost hidden">Instalar app</button><span class="live-dot">EN VIVO</span></div>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-copy"><p class="eyebrow">ENTRETENIMIENTO SIN LÍMITES</p><h1>Tu mundo.<br><span>En pantalla.</span></h1><p>Canales gratuitos, cine y series desde un solo lugar.</p><a class="primary" href="#tv">Explorar televisión <span>→</span></a></div>
+    <div class="hero-orbit" aria-hidden="true"><div class="orbit o1"></div><div class="orbit o2"></div><div class="screen-icon">▶</div></div>
+  </section>
+
+  <nav class="tabs" aria-label="Categorías">
+    <button class="tab active" data-section="tv">▣ TV en vivo</button>
+    <button class="tab" data-section="movies">▤ Películas</button>
+    <button class="tab" data-section="series">▥ Series</button>
+    <button class="tab" data-section="favorites">♡ Favoritos</button>
+  </nav>
+
+  <section id="tv" class="content-section">
+    <div class="section-heading"><div><p class="eyebrow">DESCUBRE</p><h2>Canales en vivo</h2></div><span class="muted" id="channelCount">0 canales</span></div>
+    <div class="toolbar"><input id="search" type="search" placeholder="Buscar canal o país..." aria-label="Buscar canal"><select id="countryFilter" aria-label="Filtrar país"><option value="all">Todos los países</option><option value="México">México</option><option value="Internacional">Internacional</option></select></div>
+    <div id="channels" class="channel-grid"></div>
+    <p class="notice">Las transmisiones dependen de la disponibilidad y las condiciones de cada emisor. NOVA TV no aloja ni retransmite señales; muestra enlaces públicos autorizados.</p>
+  </section>
+
+  <section id="movies" class="content-section hidden">
+    <div class="section-heading"><div><p class="eyebrow">CINE GRATUITO</p><h2>Películas</h2></div></div>
+    <div class="empty-state"><div>🎬</div><h3>Tu cine está por comenzar</h3><p>Aquí aparecerán películas de dominio público y catálogos gratuitos con autorización de sus titulares.</p></div>
+  </section>
+  <section id="series" class="content-section hidden">
+    <div class="section-heading"><div><p class="eyebrow">MARATÓN</p><h2>Series</h2></div></div>
+    <div class="empty-state"><div>📺</div><h3>Próximamente</h3><p>Prepararemos esta sección para series gratuitas con distribución autorizada.</p></div>
+  </section>
+  <section id="favorites" class="content-section hidden">
+    <div class="section-heading"><div><p class="eyebrow">TU SELECCIÓN</p><h2>Favoritos</h2></div></div>
+    <div id="favoriteList" class="channel-grid"></div>
+  </section>
+</main>
+
+<div id="playerModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="playerTitle">
+ <div class="player-panel"><div class="player-head"><div><p class="eyebrow">REPRODUCIENDO</p><h2 id="playerTitle">Canal</h2></div><button id="closePlayer" class="close" aria-label="Cerrar reproductor">✕</button></div>
+ <video id="video" controls playsinline></video><p id="playerMessage" class="player-message">Si el canal no inicia, puede que su emisor no permita reproducción incrustada.</p></div>
+</div>
+<footer><span class="brand small"><span class="brand-mark">N</span>NOVA <b>TV</b></span><span>Un universo de entretenimiento gratuito.</span></footer>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
+<script src="app.js"></script>
+</body></html>
